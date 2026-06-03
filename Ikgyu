@@ -1,0 +1,633 @@
+https://--[[
+    XaeroX Script V15 - ULTIMATE EDITION
+    Features: ESP, Fly, Aimbot, Spin, Auto-Shoot, Visual Effects, Custom FOV, Fog Effects
+    - Modern UI with glass morphism
+    - Beautiful menu opening animation
+    - Hover animations on all buttons
+    - Semi-transparent ESP nametags
+    - Working fog effects
+    - FULL LANGUAGE SUPPORT (RU/EN) - EVERYTHING TRANSLATED!
+    - Config save/load system (SAVES EVERYTHING!)
+    - Spin with adjustable speed
+    - Third Person mode (Press X to toggle)
+    - Auto-Shoot with wall check and perfect head tracking
+    - WORKING Weapon Mods: No Recoil, No Spread, No Sway, Instant Reload, Infinite Ammo, Rapid Fire
+    - Adjustable WalkSpeed in separate tab
+    - Persistent ESP outlines (never disappear after death!)
+    - Smaller ESP nametags
+    - FIXED button colors (GREEN = ON, GRAY = OFF)
+    - Toggle switches with moving white dot
+    - Perfectly aligned buttons
+    - BHop (Auto Bunny Hop) works after death!
+]]
+
+-- Services
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local CoreGui = game:GetService("CoreGui")
+local Lighting = game:GetService("Lighting")
+local Debris = game:GetService("Debris")
+local Workspace = game:GetService("Workspace")
+
+-- Language settings
+local Language = "EN" -- Default language
+
+-- COMPLETE TRANSLATIONS (RU/EN)
+local Translations = {
+    EN = {
+        -- UI Elements
+        Title = "XAERØX",
+        Version = "v15.0",
+        AltHint = "ALT to hide/show",
+        Close = "✕",
+        
+        -- Tabs
+        Main = "MAIN",
+        Visuals = "VISUALS",
+        Sky = "SKY & FOG",
+        FOV = "FOV",
+        Speed = "SPEED",
+        Weapons = "WEAPONS",
+        Config = "CONFIG",
+        
+        -- Main tab toggles
+        ESP = "ESP",
+        ESPDesc = "Show player ESP (Press R)",
+        Flight = "Flight",
+        FlightDesc = "Enable flight mode (Press E)",
+        Aimbot = "Aimbot",
+        AimbotDesc = "Auto aim at head (Hold RMB)",
+        TeamCheck = "Team Check",
+        TeamCheckDesc = "Ignore teammates in aimbot",
+        Spin = "Spin",
+        SpinDesc = "Auto rotation (Press T)",
+        ThirdPerson = "Third Person",
+        ThirdPersonDesc = "Third person view (Press X)",
+        AutoShoot = "Auto-Shoot",
+        AutoShootDesc = "Auto shoot when target visible",
+        WallCheck = "Wall Check",
+        WallCheckDesc = "Check walls before shooting",
+        BHop = "Bunny Hop",
+        BHopDesc = "Auto jump when holding Space",
+        FlightSpeed = "Flight Speed",
+        SpinSpeed = "Spin Speed",
+        ShiftBoost = "Shift x3",
+        
+        -- Weapons tab
+        WeaponMods = "🎯 WEAPON MODS",
+        NoRecoil = "No Recoil",
+        NoRecoilDesc = "Remove weapon recoil",
+        NoSpread = "No Spread",
+        NoSpreadDesc = "Perfect accuracy",
+        NoSway = "No Sway",
+        NoSwayDesc = "Weapon doesn't sway",
+        InstantReload = "Instant Reload",
+        InstantReloadDesc = "Reload instantly",
+        InfiniteAmmo = "Infinite Ammo",
+        InfiniteAmmoDesc = "Never reload",
+        RapidFire = "Rapid Fire",
+        RapidFireDesc = "Shoot faster",
+        
+        -- Speed tab
+        WalkSpeed = "Walk Speed",
+        WalkSpeedDesc = "Normal walking speed",
+        SprintSpeed = "Sprint Speed",
+        SprintSpeedDesc = "Speed when holding Shift",
+        JumpPower = "Jump Power",
+        JumpPowerDesc = "How high you can jump",
+        SwimSpeed = "Swim Speed",
+        SwimSpeedDesc = "Speed while swimming",
+        ResetSpeed = "Reset to Default",
+        
+        -- Visuals categories
+        Combat = "⚔️ COMBAT",
+        Movement = "🏃 MOVEMENT",
+        Player = "👤 PLAYER",
+        WeaponEffects = "🔫 WEAPON EFFECTS",
+        SkyCategory = "☁️ SKY & FOG",
+        
+        -- Combat Visuals
+        DamageNumbers = "Damage Numbers",
+        DamageNumbersDesc = "Show damage taken",
+        KillConfetti = "Kill Confetti",
+        KillConfettiDesc = "Confetti on kill",
+        HitMarker = "Hit Marker",
+        HitMarkerDesc = "Flash on hit",
+        CritGlow = "Crit Glow",
+        CritGlowDesc = "Glow on critical hits",
+        HeadshotIndicator = "Headshot Indicator",
+        HeadshotIndicatorDesc = "Show when you headshot",
+        HitSound = "Hit Sound",
+        HitSoundDesc = "Play sound on hit",
+        KillSound = "Kill Sound",
+        KillSoundDesc = "Play sound on kill",
+        DamageIndicator = "Damage Indicator",
+        DamageIndicatorDesc = "Show damage numbers",
+        
+        -- Weapon Effects
+        BulletTracer = "Bullet Tracer",
+        BulletTracerDesc = "See bullet trails",
+        MuzzleFlash = "Muzzle Flash",
+        MuzzleFlashDesc = "Show muzzle flash",
+        
+        -- Movement Visuals
+        LandingEffect = "Landing Effect",
+        LandingEffectDesc = "Circle when landing",
+        JumpBoost = "Jump Boost",
+        JumpBoostDesc = "Higher jumps",
+        SpeedLines = "Speed Lines",
+        SpeedLinesDesc = "Lines when fast",
+        DashTrail = "Dash Trail",
+        DashTrailDesc = "Trail when dashing",
+        WallGlow = "Wall Glow",
+        WallGlowDesc = "Glow near walls",
+        
+        -- Player Visuals
+        RainbowESP = "Rainbow ESP",
+        RainbowESPDesc = "Rainbow colors in ESP",
+        PlayerTrails = "Player Trails",
+        PlayerTrailsDesc = "Trails behind players",
+        OutlineGlow = "Outline Glow",
+        OutlineGlowDesc = "Extra glow outline",
+        ParticleAura = "Particle Aura",
+        ParticleAuraDesc = "Sparkling aura",
+        NameGlow = "Name Glow",
+        NameGlowDesc = "Glowing names in ESP",
+        
+        -- Sky toggles
+        SkyColor = "Sky Color",
+        SkyColorDesc = "Apply color to sky",
+        SkyParticles = "Sky Particles",
+        SkyParticlesDesc = "Floating particles",
+        SkyStars = "Sky Stars",
+        SkyStarsDesc = "Twinkling stars",
+        SkyGradient = "Sky Gradient",
+        SkyGradientDesc = "Gradient effect",
+        SkyRainbow = "Sky Rainbow",
+        SkyRainbowDesc = "Rainbow sky",
+        SkyWave = "Sky Wave",
+        SkyWaveDesc = "Pulsing brightness",
+        
+        -- Fog effects
+        FogEnabled = "Fog Effect",
+        FogEnabledDesc = "Enable atmospheric fog",
+        FogColor = "Fog Color",
+        FogColorDesc = "Match fog color with sky",
+        FogDensity = "Fog Density",
+        FogDensityDesc = "How thick the fog is",
+        FogDistance = "Fog Distance",
+        FogDistanceDesc = "How far you can see",
+        FogStart = "Fog Start",
+        FogStartDesc = "Where fog begins",
+        FogEnd = "Fog End",
+        FogEndDesc = "Where fog ends",
+        
+        -- Sky tab
+        CurrentColor = "Current Color:",
+        ResetWhite = "RESET WHITE",
+        
+        -- FOV tab
+        FieldOfView = "Field of View",
+        CurrentFOV = "Current FOV",
+        Presets = "Presets",
+        Normal = "Normal",
+        Wide = "Wide",
+        Ultrawide = "Ultrawide",
+        QuakePro = "Quake Pro",
+        Cinematic = "Cinematic",
+        Default = "Default",
+        ResetDefault = "Reset to Default",
+        
+        -- Config tab
+        SaveConfig = "SAVE CONFIG",
+        LoadConfig = "LOAD CONFIG",
+        ConfigSaved = "Config saved!",
+        ConfigLoaded = "Config loaded!",
+        ConfigName = "Config Name:",
+        Save = "SAVE",
+        Load = "LOAD",
+        Delete = "DELETE",
+        
+        -- Keybinds
+        PressR = "Press R",
+        PressE = "Press E",
+        PressT = "Press T",
+        PressX = "Press X",
+        HoldRMB = "Hold RMB",
+        HoldShift = "Hold Shift",
+        HoldSpace = "Hold Space for BHop",
+        
+        -- Console
+        Loaded = "=== XaeroX Script V15 ULTIMATE loaded! ===",
+        ESPKey = "Press R for ESP",
+        FlightKey = "Press E for flight",
+        SpinKey = "Press T for spin",
+        ThirdPersonKey = "Press X for third person",
+        AimbotKey = "Hold RMB for aimbot",
+        ShiftKey = "Hold Shift for speed boost",
+        AltKey = "Left Alt - hide/show menu",
+        SpaceKey = "Hold Space for Bunny Hop",
+        Tabs = "7 Tabs: MAIN | VISUALS | SKY & FOG | FOV | SPEED | WEAPONS | CONFIG",
+        WeaponModsWorking = "Weapon mods are WORKING!",
+    },
+    RU = {
+        -- UI Elements
+        Title = "КСЕРОКС",
+        Version = "в15.0",
+        AltHint = "ALT скрыть/показать",
+        Close = "✕",
+        
+        -- Tabs
+        Main = "ГЛАВНОЕ",
+        Visuals = "ЭФФЕКТЫ",
+        Sky = "НЕБО И ТУМАН",
+        FOV = "ОБЗОР",
+        Speed = "СКОРОСТЬ",
+        Weapons = "ОРУЖИЕ",
+        Config = "КОНФИГ",
+        
+        -- Main tab toggles
+        ESP = "ЭСП",
+        ESPDesc = "Показать игроков (R)",
+        Flight = "Полет",
+        FlightDesc = "Режим полета (E)",
+        Aimbot = "Аимбот",
+        AimbotDesc = "Автонаведение (ПКМ)",
+        TeamCheck = "Проверка команды",
+        TeamCheckDesc = "Игнорировать тиммейтов",
+        Spin = "Спин",
+        SpinDesc = "Автовращение (T)",
+        ThirdPerson = "Третье лицо",
+        ThirdPersonDesc = "Вид от третьего лица (X)",
+        AutoShoot = "Автострельба",
+        AutoShootDesc = "Автоматическая стрельба",
+        WallCheck = "Проверка стен",
+        WallCheckDesc = "Проверять стены",
+        BHop = "Баннихоп",
+        BHopDesc = "Авто-прыжки (Space)",
+        FlightSpeed = "Скорость полета",
+        SpinSpeed = "Скорость вращения",
+        ShiftBoost = "Shift x3",
+        
+        -- Weapons tab
+        WeaponMods = "🎯 МОДЫ ОРУЖИЯ",
+        NoRecoil = "Без отдачи",
+        NoRecoilDesc = "Убрать отдачу",
+        NoSpread = "Без разброса",
+        NoSpreadDesc = "Идеальная точность",
+        NoSway = "Без качки",
+        NoSwayDesc = "Оружие не качается",
+        InstantReload = "Мгновенная перезарядка",
+        InstantReloadDesc = "Мгновенная перезарядка",
+        InfiniteAmmo = "Бесконечные патроны",
+        InfiniteAmmoDesc = "Никогда не перезаряжаться",
+        RapidFire = "Быстрая стрельба",
+        RapidFireDesc = "Стрельба быстрее",
+        
+        -- Speed tab
+        WalkSpeed = "Скорость ходьбы",
+        WalkSpeedDesc = "Обычная скорость",
+        SprintSpeed = "Скорость спринта",
+        SprintSpeedDesc = "Скорость с Shift",
+        JumpPower = "Сила прыжка",
+        JumpPowerDesc = "Высота прыжка",
+        SwimSpeed = "Скорость плавания",
+        SwimSpeedDesc = "Скорость в воде",
+        ResetSpeed = "Сброс до стандарта",
+        
+        -- Visuals categories
+        Combat = "⚔️ БОЙ",
+        Movement = "🏃 ДВИЖЕНИЕ",
+        Player = "👤 ИГРОК",
+        WeaponEffects = "🔫 ЭФФЕКТЫ ОРУЖИЯ",
+        SkyCategory = "☁️ НЕБО И ТУМАН",
+        
+        -- Combat Visuals
+        DamageNumbers = "Цифры урона",
+        DamageNumbersDesc = "Показывать урон",
+        KillConfetti = "Конфетти",
+        KillConfettiDesc = "Конфетти при убийстве",
+        HitMarker = "Маркер попадания",
+        HitMarkerDesc = "Вспышка при попадании",
+        CritGlow = "Крит свечение",
+        CritGlowDesc = "Свечение при крите",
+        HeadshotIndicator = "Индикатор хедшота",
+        HeadshotIndicatorDesc = "Показывать при хедшоте",
+        HitSound = "Звук попадания",
+        HitSoundDesc = "Звук при попадании",
+        KillSound = "Звук убийства",
+        KillSoundDesc = "Звук при убийстве",
+        DamageIndicator = "Индикатор урона",
+        DamageIndicatorDesc = "Цифры урона над игроком",
+        
+        -- Weapon Effects
+        BulletTracer = "Трассер пуль",
+        BulletTracerDesc = "Видеть следы пуль",
+        MuzzleFlash = "Вспышка выстрела",
+        MuzzleFlashDesc = "Показывать вспышку",
+        
+        -- Movement Visuals
+        LandingEffect = "Эффект приземления",
+        LandingEffectDesc = "Круг при приземлении",
+        JumpBoost = "Супер прыжок",
+        JumpBoostDesc = "Увеличенный прыжок",
+        SpeedLines = "Линии скорости",
+        SpeedLinesDesc = "Линии при скорости",
+        DashTrail = "След рывка",
+        DashTrailDesc = "След при рывке",
+        WallGlow = "Свечение стен",
+        WallGlowDesc = "Свечение возле стен",
+        
+        -- Player Visuals
+        RainbowESP = "Радужный ЭСП",
+        RainbowESPDesc = "Радужные цвета",
+        PlayerTrails = "Следы игроков",
+        PlayerTrailsDesc = "Следы за игроками",
+        OutlineGlow = "Свечение контура",
+        OutlineGlowDesc = "Доп. свечение",
+        ParticleAura = "Частицы ауры",
+        ParticleAuraDesc = "Искрящиеся частицы",
+        NameGlow = "Свечение имени",
+        NameGlowDesc = "Светящиеся имена",
+        
+        -- Sky toggles
+        SkyColor = "Цвет неба",
+        SkyColorDesc = "Цвет неба",
+        SkyParticles = "Частицы неба",
+        SkyParticlesDesc = "Парящие частицы",
+        SkyStars = "Звезды",
+        SkyStarsDesc = "Мерцающие звезды",
+        SkyGradient = "Градиент",
+        SkyGradientDesc = "Градиентный эффект",
+        SkyRainbow = "Радуга",
+        SkyRainbowDesc = "Радужное небо",
+        SkyWave = "Волна",
+        SkyWaveDesc = "Пульсирующая яркость",
+        
+        -- Fog effects
+        FogEnabled = "Эффект тумана",
+        FogEnabledDesc = "Включить туман",
+        FogColor = "Цвет тумана",
+        FogColorDesc = "Цвет как у неба",
+        FogDensity = "Плотность тумана",
+        FogDensityDesc = "Насколько густой",
+        FogDistance = "Дальность",
+        FogDistanceDesc = "Как далеко видно",
+        FogStart = "Начало тумана",
+        FogStartDesc = "Где начинается",
+        FogEnd = "Конец тумана",
+        FogEndDesc = "Где заканчивается",
+        
+        -- Sky tab
+        CurrentColor = "Текущий цвет:",
+        ResetWhite = "СБРОСИТЬ БЕЛЫЙ",
+        
+        -- FOV tab
+        FieldOfView = "Поле обзора",
+        CurrentFOV = "Текущий FOV",
+        Presets = "Пресеты",
+        Normal = "Обычный",
+        Wide = "Широкий",
+        Ultrawide = "Ультраширокий",
+        QuakePro = "Quake Pro",
+        Cinematic = "Киношный",
+        Default = "Стандарт",
+        ResetDefault = "Сброс до стандарта",
+        
+        -- Config tab
+        SaveConfig = "СОХРАНИТЬ",
+        LoadConfig = "ЗАГРУЗИТЬ",
+        ConfigSaved = "Конфиг сохранен!",
+        ConfigLoaded = "Конфиг загружен!",
+        ConfigName = "Имя конфига:",
+        Save = "СОХР",
+        Load = "ЗАГР",
+        Delete = "УДАЛ",
+        
+        -- Keybinds
+        PressR = "Нажми R",
+        PressE = "Нажми E",
+        PressT = "Нажми T",
+        PressX = "Нажми X",
+        HoldRMB = "Зажми ПКМ",
+        HoldShift = "Зажми Shift",
+        HoldSpace = "Space для BHop",
+        
+        -- Console
+        Loaded = "=== XaeroX Script V15 ULTIMATE загружен! ===",
+        ESPKey = "R - ESP",
+        FlightKey = "E - Полет",
+        SpinKey = "T - Спин",
+        ThirdPersonKey = "X - Третье лицо",
+        AimbotKey = "ПКМ - Аимбот",
+        ShiftKey = "Shift - ускорение",
+        AltKey = "Alt - скрыть меню",
+        SpaceKey = "Space - Баннихоп",
+        Tabs = "7 вкладок: ГЛАВНОЕ | ЭФФЕКТЫ | НЕБО | ОБЗОР | СКОРОСТЬ | ОРУЖИЕ | КОНФИГ",
+        WeaponModsWorking = "Моды оружия РАБОТАЮТ!",
+    }
+}
+
+-- Translation function
+local function T(key)
+    if Translations[Language] and Translations[Language][key] then
+        return Translations[Language][key]
+    elseif Translations.EN and Translations.EN[key] then
+        return Translations.EN[key]
+    else
+        return key
+    end
+end
+
+-- ============= VARIABLES =============
+local LocalPlayer = Players.LocalPlayer
+local Camera = Workspace.CurrentCamera
+
+-- Main toggles
+local ESPEnabled = false
+local FlyEnabled = false
+local AimbotEnabled = false
+local TeamCheckEnabled = false
+local SpinEnabled = false
+local ThirdPersonEnabled = false
+local AutoShootEnabled = false
+local WallCheckEnabled = true
+local BHopEnabled = false
+
+-- WEAPON MODS (WORKING!)
+local NoRecoilEnabled = false
+local NoSpreadEnabled = false
+local NoSwayEnabled = false
+local InstantReloadEnabled = false
+local InfiniteAmmoEnabled = false
+local RapidFireEnabled = false
+
+-- Speed variables
+local FlySpeed = 50
+local SprintSpeed = 150
+local WalkSpeed = 16
+local SprintWalkSpeed = 32
+local JumpPower = 50
+local SwimSpeed = 50
+local SpinSpeed = 5
+
+-- Third Person variables
+local ThirdPersonPart = nil
+local ThirdPersonConnection = nil
+
+-- Flight variables
+local BodyGyro, BodyVelocity
+local ESPObjects = {}
+local AimbotConnection = nil
+local SpinConnection = nil
+local AutoShootConnection = nil
+local BHopConnection = nil
+local MenuVisible = true
+local MainFrame = nil
+local EffectColor = Color3.fromRGB(255, 255, 255)
+local LastGroundedState = true
+local SpinAngle = 0
+
+-- Fog Variables
+local FogDensity = 0.5
+local FogDistance = 1000
+local FogStart = 0
+local FogEnd = 1000
+
+-- FOV Variables
+local DefaultFOV = 70
+local CurrentFOV = 70
+
+-- Speed Variables (Defaults)
+local DefaultWalkSpeed = 16
+local DefaultSprintWalkSpeed = 32
+local DefaultJumpPower = 50
+local DefaultSwimSpeed = 50
+
+-- Weapon mod variables
+local OriginalWeaponStats = {}
+local WeaponConnection = nil
+
+-- Sound IDs
+local HitSoundId = "rbxasset://sounds/button_over.wav"
+local KillSoundId = "rbxasset://sounds/achievement.wav"
+
+-- Config Variables
+local Configs = {}
+
+-- Load saved configs
+local function LoadSavedConfigs()
+    local success, data = pcall(function()
+        return game:GetService("HttpService"):JSONDecode(
+            (is_synapse and syn.crypt.base64.decode or function(s) return s end)(
+                (readfile and readfile("xaerox_configs.txt") or "e30=")
+            )
+        )
+    end)
+    if success and type(data) == "table" then
+        Configs = data
+    end
+end
+
+-- Save configs to file
+local function SaveConfigsToFile()
+    local success, json = pcall(function()
+        return game:GetService("HttpService"):JSONEncode(Configs)
+    end)
+    if success then
+        local encoded = (is_synapse and syn.crypt.base64.encode or function(s) return s end)(json)
+        if writefile then
+            writefile("xaerox_configs.txt", encoded)
+        end
+    end
+end
+
+-- Load configs at startup
+LoadSavedConfigs()
+
+-- Player Outlines
+local PlayerOutlines = {}
+
+-- Visual Effects Variables
+local Effects = {
+    -- Combat
+    DamageNumbers = false,
+    KillConfetti = false,
+    HitMarker = false,
+    CritGlow = false,
+    HeadshotIndicator = false,
+    HitSound = false,
+    KillSound = false,
+    DamageIndicator = false,
+    
+    -- Weapon effects
+    BulletTracer = false,
+    MuzzleFlash = false,
+    
+    -- Movement
+    LandingEffect = true,
+    JumpBoost = false,
+    SpeedLines = false,
+    DashTrail = false,
+    WallGlow = false,
+    
+    -- Visuals
+    RainbowESP = false,
+    PlayerTrails = false,
+    OutlineGlow = false,
+    ParticleAura = false,
+    NameGlow = false,
+    
+    -- Sky
+    SkyColor = true,
+    SkyParticles = false,
+    SkyStars = false,
+    SkyGradient = false,
+    SkyRainbow = false,
+    SkyWave = false,
+    
+    -- Fog
+    FogEnabled = false,
+    FogColorMatch = true
+}
+
+-- Effect cooldowns
+local lastLandingTime = 0
+local lastDamageTime = 0
+local lastKillTime = 0
+local lastDashTime = 0
+local lastShootTime = 0
+
+-- GUI Creation
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "XaeroXScript"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.DisplayOrder = 999999
+
+-- CoreGui protection
+if syn and syn.protect_gui then
+    syn.protect_gui(ScreenGui)
+    ScreenGui.Parent = CoreGui
+elseif gethui then
+    ScreenGui.Parent = gethui()
+elseif cloneref and cloneref(CoreGui) then
+    ScreenGui.Parent = cloneref(CoreGui)
+else
+    ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+end
+
+-- ============= SOUND FUNCTIONS =============
+local function PlaySound(soundId, volume)
+    local sound = Instance.new("Sound")
+    sound.SoundId = soundId
+    sound.Volume = volume or 0.5
+    sound.Parent = ScreenGui
+    sound:Play()
+    Debris:AddItem(sound, 1)
+end
+
+-- ============= BULLET TRACER =============
+local function CreateBulletTrace
